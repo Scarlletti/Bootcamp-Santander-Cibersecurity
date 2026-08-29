@@ -1,0 +1,34 @@
+# ===== Sistema operacional =====
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+
+# ===== Editores / IDEs =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== Saídas de ferramentas do laboratório (podem conter dados sensíveis) =====
+enum4_output.txt
+nmap_output.txt
+medusa_output.txt
+*.log
+
+# ===== Wordlists pessoais (manter apenas as do desafio em wordlists/) =====
+/*.txt
+
+# ===== Python (ferramentas auxiliares) =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ===== Máquinas virtuais / imagens =====
+*.vdi
+*.vmdk
+*.vmx
+*.ova
+*.iso
