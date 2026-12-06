@@ -1,18 +1,38 @@
 # Simulação de Ataques de Força Bruta com Medusa
 
-![Bootcamp](https://img.shields.io/badge/Bootcamp-Santander_Ciberseguranca-red)
-![Ferramenta](https://img.shields.io/badge/Ferramenta-Medusa_v2.3-blue)
-![SO](https://img.shields.io/badge/Ambiente-Kali_Linux_2025-purple)
-![Virtualiza%C3%A7%C3%A3o](https://img.shields.io/badge/Virtualiza%C3%A7%C3%A3o-Oracle_VirtualBox-orange)
-![Tipo](https://img.shields.io/badge/Natureza-Laborat%C3%B3rio_Educacional-green)
+![Bootcamp](https://img.shields.io/badge/Bootcamp-Santander_Ciberseguranca-E75480)
+![Ferramenta](https://img.shields.io/badge/Ferramenta-Medusa_v2.3-CDB4DB)
+![SO](https://img.shields.io/badge/Ambiente-Kali_Linux_2025-9B79B0)
+![Virtualiza%C3%A7%C3%A3o](https://img.shields.io/badge/Virtualiza%C3%A7%C3%A3o-Oracle_VirtualBox-FADADD)
+![Tipo](https://img.shields.io/badge/Natureza-Laborat%C3%B3rio_Educacional-B65B84)
 
 > Desafio prático do **Bootcamp Santander de Cibersegurança** — simulação de ataques de força bruta contra serviços FTP, formulário web (DVWA) e SMB em ambiente 100% controlado e isolado.
 
 ---
 
+[🇧🇷 Português](README.md) · [🇬🇧 English](README.en.md)
+
+## 🌸 Resumo executivo
+
+Laboratório educacional de segurança de autenticação em FTP, DVWA e SMB, com Kali Linux e Metasploitable 2. O relatório registra enumeração, validação de credenciais de teste e recomendações de mitigação. O objetivo é entender por que credenciais fracas e serviços desatualizados representam riscos e como reduzir esses riscos.
+
+```mermaid
+flowchart LR
+    H[Host com VirtualBox] --- N[Rede host-only]
+    N --- A[Kali Linux]
+    N --- B[Metasploitable 2]
+    B --- F[FTP]
+    B --- W[DVWA]
+    B --- S[SMB]
+    classDef pink fill:#FADADD,stroke:#E75480,color:#563B58
+    classDef lilac fill:#E6D8F0,stroke:#9B79B0,color:#563B58
+    class A,B pink
+    class H,N,F,W,S lilac
+```
+
 ## ⚠️ Aviso Legal
 
-Este projeto tem **finalidade exclusivamente educacional**. Todos os testes foram executados em um **laboratório privado e isolado**, construído com máquinas virtuais em rede *host-only* (VirtualBox), **sem qualquer conexão com sistemas de terceiros ou com a Internet**.
+Este projeto tem **finalidade exclusivamente educacional**. Todos os testes foram executados em um **laboratório privado e isolado**, construído com máquinas virtuais em rede *host-only* (VirtualBox), sem testar sistemas de terceiros. A configuração host-only foi relatada; a ausência de outros adaptadores ou rotas para a Internet não foi verificada nesta revisão.
 
 A execução de ataques de força bruta contra sistemas que você não possui autorização explícita para testar é **crime**, previsto no art. 154-A do Decreto-Lei nº 2.848/1940 (Código Penal), incluído pela Lei nº 14.155/2021 ("Lei Carolina Dieckmann"). Use este material apenas para aprender e praticar em ambientes que você controla.
 
@@ -39,13 +59,13 @@ Mais do que simplesmente "quebrar senhas", o exercício demonstra **por que cred
 
 | Componente | Papel | Sistema / Serviço | Endereço IP |
 |---|---|---|---|
-| **Kali Linux** | Atacante | Medusa v2.3, Nmap 7.95, enum4linux, smbclient | `192.168.56.102` |
+| **Kali Linux** | Atacante | Medusa v2.3, Nmap 7.95, enum4linux, smbclient | `não confirmado no relatório` |
 | **Metasploitable 2** | Alvo | vsFTPD 2.3.4, Apache 2.2.8 + DVWA, Samba 3.0.20, OpenSSH 4.7p1 | `192.168.56.101` → `192.168.56.102`* |
 | **Host físico** | Virtualização | Oracle VirtualBox | — |
 
-> \* **Observação:** o endereço do alvo alternou entre `192.168.56.101` e `192.168.56.102` ao longo do laboratório em função de reinícios das VMs (lease DHCP na rede host-only). A enumeração com `enum4linux` confirmou o nome NetBIOS **METASPLOITABLE** no endereço utilizado nos ataques (`192.168.56.102`), garantindo que o alvo era o correto.
+> \* **Observação:** o endereço do alvo alternou entre `192.168.56.101` e `192.168.56.102` ao longo do laboratório em função de reinícios das VMs (lease DHCP na rede host-only). Os registros indicam o nome NetBIOS **METASPLOITABLE** em `192.168.56.102`. O endereço do Kali também foi listado originalmente como `192.168.56.102`; portanto, a atribuição deve ser conferida nas capturas e não pressupõe uso simultâneo do mesmo IP.
 
-**Rede:** *host-only*, totalmente isolada do host e da Internet. As VMs se comunicam apenas entre si.
+**Rede:** *host-only*, que permite comunicação entre o host e as VMs. Para impedir acesso externo, também é necessário verificar se não existem adaptadores adicionais, roteamento ou encaminhamento de tráfego.
 
 ---
 
@@ -264,7 +284,7 @@ smbclient -L //192.168.56.102 -U msfadmin
 | Web/DVWA (porta 80) | `medusa -M http` | `admin : password` | ✅ Sessão autenticada no DVWA |
 | SMB (portas 139/445) | `medusa -M smbnt` | `msfadmin : msfadmin` | ✅ Listagem de shares via `smbclient` |
 
-**Conclusão central:** com wordlists minúsculas (4 usuários × 4 senhas) e em questão de segundos, os três serviços foram comprometidos. Credenciais fracas ou padrões de fábrica continuam sendo o elo mais frágil da maioria dos ambientes.
+**Conclusão central:** com listas pequenas de credenciais de teste, o relatório registrou autenticações bem-sucedidas nos três serviços. Credenciais fracas ou padrões de fábrica continuam sendo o elo mais frágil da maioria dos ambientes.
 
 ---
 
@@ -303,6 +323,7 @@ smbclient -L //192.168.56.102 -U msfadmin
 ```
 .
 ├── README.md                  # Este documento (relatório do experimento)
+├── README.en.md               # English report
 ├── docs/
 │   └── comandos.md            # Passo a passo completo e reproduzível
 ├── wordlists/                 # Wordlists utilizadas no laboratório
